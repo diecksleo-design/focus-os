@@ -1,45 +1,49 @@
-@import url('https://googleapis.com');
-
-body {
-    font-family: 'Inter', sans-serif;
+:root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --brand: #6366f1; --brand-hover: #4f46e5;
 }
-
-.kanban-col {
-    min-height: 320px;
+html.dark {
+    --bg: #020617; --card: #0f172a; --text: #f8fafc; --muted: #94a3b8;
+    --border: #1e293b; --brand: #6366f1; --brand-hover: #818cf8;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+@media (min-width: 768px) { body { flex-direction: row; } }
 
-.board-col {
-    background: rgba(148, 163, 184, 0.08);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 1rem;
-    padding: 1rem;
-}
+aside { width: 100%; background: var(--card); border-bottom: 1px solid var(--border); padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; }
+@media (min-width: 768px) { aside { width: 260px; border-bottom: none; border-right: 1px solid var(--border); } }
 
-.nav-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.9rem;
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: all 0.15s;
-}
+aside h1 { font-size: 1.25rem; font-weight: 700; color: var(--brand); }
+nav { display: flex; gap: 0.5rem; margin-top: 1rem; overflow-x: auto; }
+@media (min-width: 768px) { nav { flex-direction: column; } }
 
-.active-nav {
-    background: rgba(99, 102, 241, 0.15);
-    color: #6366f1;
-}
+.nav-btn { background: transparent; border: none; color: var(--muted); padding: 0.65rem 0.9rem; border-radius: 0.75rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-align: left; }
+.active-nav { background: rgba(99, 102, 241, 0.15); color: var(--brand); }
+#themeToggle, aside button:last-child { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 0.5rem 0.75rem; border-radius: 0.6rem; cursor: pointer; font-size: 0.8rem; }
 
-.default-nav {
-    color: #94a3b8;
-}
+main { flex: 1; padding: 1.5rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+header h2 { font-size: 1.5rem; }
+header p { color: var(--muted); font-size: 0.875rem; }
+header span { background: var(--card); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 0.75rem; font-size: 0.85rem; }
 
-.default-nav:hover {
-    background: rgba(148, 163, 184, 0.1);
-}
+.hidden { display: none !important; }
+form { background: var(--card); border: 1px solid var(--border); padding: 1rem; border-radius: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+input, select, textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 0.65rem 0.9rem; border-radius: 0.75rem; font-size: 0.9rem; }
+input { flex: 1; min-width: 200px; }
+form button, #timerStartBtn { background: var(--brand); color: #fff; border: none; padding: 0.65rem 1.2rem; border-radius: 0.75rem; font-weight: 600; cursor: pointer; }
 
-.dragging {
-    opacity: 0.4;
-}
+.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.board-col { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; min-height: 280px; }
+.board-col h3 { font-size: 0.95rem; margin-bottom: 0.8rem; color: var(--muted); }
+.kanban-col > div { background: var(--bg); border: 1px solid var(--border); padding: 0.9rem; border-radius: 0.75rem; margin-bottom: 0.75rem; }
+.kanban-col button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.25rem 0.5rem; border-radius: 0.4rem; font-size: 0.75rem; cursor: pointer; margin-right: 0.25rem; }
+
+#tab-focus { background: var(--card); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2.5rem; text-align: center; max-width: 420px; margin: 0 auto; }
+#timerDisplay { font-size: 4rem; font-weight: 700; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+#tab-focus button { margin: 0.25rem; padding: 0.6rem 1.1rem; border-radius: 0.75rem; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+#tab-focus #timerStartBtn { background: var(--brand); color: #fff; border: none; }
+
+#tab-notes { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; }
+textarea { width: 100%; margin: 0.75rem 0; resize: vertical; }
